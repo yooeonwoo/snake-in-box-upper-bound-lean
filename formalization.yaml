@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Danzer-Klee (1967) Upper Bound for the Snake-in-the-Box Problem in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving Danzer and Klee's (1967,
+    Theorem B) upper bound LongestSnakeInTheBox n <= 2^(n - 1) for every dimension n >= 1 in the
+    n-dimensional hypercube. Matches SnakeInBox.snake_upper_bound from
+    google-deepmind/formal-conjectures verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C35"]
+
+sources:
+  - title: "Lengths of snakes in boxes"
+    authors:
+      - "Ludwig Danzer"
+      - "Victor Klee"
+    id: "doi:10.1016/s0021-9800(67)80026-7"
+    type: "paper"
+    location: "https://doi.org/10.1016/s0021-9800(67)80026-7"
+    relationship: "adapts"
+    note: >-
+      Journal of Combinatorial Theory 2 (1967), no. 3, pp. 258-265 (Theorem B). Proves that every
+      induced path (snake) in the n-dimensional hypercube Q_n (n >= 1) has length at most
+      2^(n - 1). This Lean 4 formalization proves the bound for all n >= 1 via hypercube parity
+      and combinatorial counting arguments.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/SnakeInTheBox.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem declaration SnakeInBox.snake_upper_bound and all supporting definitions
+      Hypercube, IsSnakeInGraphOfLength, LongestSnakeInGraph, and LongestSnakeInTheBox match
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+
+status:
+  scope: >-
+    Proves SnakeInBox.snake_upper_bound unconditionally for all n >= 1 without sorry,
+    native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+        1,147-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging,
+        and independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement, enforced strict
+        originality and standard-axiom constraints, and ran independent kernel and comparator
+        verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration and all supporting definitions match
+    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim
+    in namespace and type. No hypotheses were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "SnakeInBox"
+  statements:
+    - source: "Danzer-Klee (1967, Theorem B) / FormalConjectures Wikipedia/SnakeInTheBox.lean"
+      lean: "SnakeInBox.snake_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact signature; proved using only [propext, Classical.choice, Quot.sound]."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
